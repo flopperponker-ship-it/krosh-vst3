@@ -1,0 +1,35 @@
+name: Build KROSH VST3 for FL Studio
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows-vst3:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build VST3
+        run: cmake --build build --config Release --target KROSH_VST3
+      - name: Upload FL Studio VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KROSH-Windows-VST3
+          path: build/KROSH_artefacts/Release/VST3/KROSH Bitcrusher.vst3
+
+  build-macos-vst3:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build VST3
+        run: cmake --build build --config Release --target KROSH_VST3
+      - name: Upload macOS VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KROSH-macOS-VST3
+          path: build/KROSH_artefacts/Release/VST3/KROSH Bitcrusher.vst3
